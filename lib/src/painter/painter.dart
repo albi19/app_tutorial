@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:app_tutorial/src/models/shape_models.dart';
+import 'package:flutter/material.dart';
 
 /// A class that holds the data of the shapes
 class HolePainter extends CustomPainter {
@@ -35,6 +35,7 @@ class HolePainter extends CustomPainter {
             PathOperation.difference,
             Path()..addRect(Rect.fromLTWH(0, 0, size.width, size.height)),
             Path()
+              ..addOval(Rect.fromCircle(center: const Offset(0, 0), radius: 1))
               ..addOval(Rect.fromCircle(
                   center: Offset(dx, dy), radius: radius ?? width))
               ..close(),
@@ -46,6 +47,7 @@ class HolePainter extends CustomPainter {
             PathOperation.difference,
             Path()..addRect(Rect.fromLTWH(0, 0, size.width, size.height)),
             Path()
+              ..addOval(Rect.fromCircle(center: const Offset(0, 0), radius: 1))
               ..addRRect(RRect.fromRectAndCorners(
                 Rect.fromLTWH(
                   dx - (width / 2),
@@ -67,6 +69,7 @@ class HolePainter extends CustomPainter {
             PathOperation.difference,
             Path()..addRect(Rect.fromLTWH(0, 0, size.width, size.height)),
             Path()
+              ..addOval(Rect.fromCircle(center: const Offset(0, 0), radius: 1))
               ..addRect(Rect.fromLTWH(
                   dx - (width / 2), dy - (height / 2), width, height))
               ..close(),

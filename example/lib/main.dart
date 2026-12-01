@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:app_tutorial/app_tutorial.dart';
+import 'package:flutter/material.dart';
 
 void main() {
   runApp(const MyApp());
@@ -35,6 +35,8 @@ class _MyHomePageState extends State<MyHomePage> {
 
   List<TutorialItem> items = [];
 
+  final tutorial = Tutorial();
+
   final incrementKey = GlobalKey();
   final avatarKey = GlobalKey();
   final textKey = GlobalKey();
@@ -52,27 +54,30 @@ class _MyHomePageState extends State<MyHomePage> {
         color: Colors.black.withOpacity(0.6),
         borderRadius: const Radius.circular(15.0),
         shapeFocus: ShapeFocus.roundedSquare,
-        child: const TutorialItemContent(
+        child: TutorialItemContent(
           title: 'Increment button',
           content: 'This is the increment button',
+          onSkip: tutorial.skipAll,
         ),
       ),
       TutorialItem(
         globalKey: textKey,
         shapeFocus: ShapeFocus.square,
         borderRadius: const Radius.circular(15.0),
-        child: const TutorialItemContent(
+        child: TutorialItemContent(
           title: 'Counter text',
           content: 'This is the text that displays the status of the counter',
+          onSkip: tutorial.skipAll,
         ),
       ),
       TutorialItem(
         globalKey: avatarKey,
         color: Colors.black.withOpacity(0.6),
         shapeFocus: ShapeFocus.oval,
-        child: const TutorialItemContent(
+        child: TutorialItemContent(
           title: 'Avatar',
           content: 'This is the avatar that displays something',
+          onSkip: tutorial.skipAll,
         ),
       ),
     });
@@ -82,7 +87,7 @@ class _MyHomePageState extends State<MyHomePage> {
   void initState() {
     initItems();
     Future.delayed(const Duration(microseconds: 200)).then((value) {
-      Tutorial.showTutorial(context, items, onTutorialComplete: () {
+      tutorial.show(context, items, onTutorialComplete: () {
         // Code to be executed after the tutorial ends
         print('Tutorial is complete!');
       });
@@ -131,10 +136,12 @@ class TutorialItemContent extends StatelessWidget {
     super.key,
     required this.title,
     required this.content,
+    required this.onSkip,
   });
 
   final String title;
   final String content;
+  final VoidCallback onSkip;
 
   @override
   Widget build(BuildContext context) {
@@ -161,7 +168,7 @@ class TutorialItemContent extends StatelessWidget {
               Row(
                 children: [
                   TextButton(
-                    onPressed: () => Tutorial.skipAll(context),
+                    onPressed: onSkip,
                     child: const Text(
                       'Skip onboarding',
                       style: TextStyle(color: Colors.white),

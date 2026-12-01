@@ -28,17 +28,23 @@ View the [example project](https://github.com/aikenahac/app_tutorial/tree/master
 
 ##### Tutorial
 
-- `show()` - the show () method, receives three parameters, the context, list of tutorial items you created and the onTutorialComplete callback.
+Create one `Tutorial` object per tutorial, so different tutorials don't share state.
+
 ```
-Tutorial.showTutorial(context, items, onTutorialComplete: () {
-  // Code to be executed after the tutorial ends
+final homeTutorial = Tutorial();
+```
+
+- `showTutorial()` - receives the context, the list of tutorial items you created and the onTutorialComplete callback.
+```
+homeTutorial.showTutorial(context, items, onTutorialComplete: () {
+  // Code to be executed after the tutorial ends or is skipped
   print('Tutorial is complete!');
 });
 ```
 
-- `skipAll()` - the skipAll() method receives the context parameter and ends the onboarding process
+- `skipAll()` - ends the onboarding process. The onTutorialComplete callback is called as well.
 ```
-Tutorial.skipAll(context);
+homeTutorial.skipAll();
 ```
 
 ###### This package is a separated fork of [this package](https://pub.dev/packages/tutorial).

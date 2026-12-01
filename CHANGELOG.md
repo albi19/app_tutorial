@@ -41,3 +41,11 @@ This update permits users to have more control over the onboarding flow
 ## [1.0.5] - Updated docs
 
 ## [1.0.6] - added a onTutorialComplete callback which will called after the tutorial ends.
+
+## [2.0.0] - Instance based tutorials
+
+Breaking changes:
+
+- `Tutorial` is now instantiated (`Tutorial()`), so multiple tutorials can be used independently. `showTutorial`, `skipAll`, `nextItem` and `previousItem` are now instance methods.
+- `skipAll()` no longer takes a `BuildContext`.
+- `skipAll()` now completes the tutorial, so `onTutorialComplete` is called.

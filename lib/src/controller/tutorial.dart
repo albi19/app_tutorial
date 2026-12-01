@@ -15,7 +15,7 @@ import 'package:flutter/material.dart';
 /// final homeTutorial = Tutorial();
 /// final settingsTutorial = Tutorial();
 ///
-/// homeTutorial.showTutorial(context, homeItems, onTutorialComplete: () {});
+/// homeTutorial.show(context, homeItems, onTutorialComplete: () {});
 /// homeTutorial.skipAll();
 /// ```
 class Tutorial {

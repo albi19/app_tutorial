@@ -34,9 +34,9 @@ Create one `Tutorial` object per tutorial, so different tutorials don't share st
 final homeTutorial = Tutorial();
 ```
 
-- `showTutorial()` - receives the context, the list of tutorial items you created and the onTutorialComplete callback.
+- `show()` - receives the context, the list of tutorial items you created and the onTutorialComplete callback.
 ```
-homeTutorial.showTutorial(context, items, onTutorialComplete: () {
+homeTutorial.show(context, items, onTutorialComplete: () {
   // Code to be executed after the tutorial ends or is skipped
   print('Tutorial is complete!');
 });

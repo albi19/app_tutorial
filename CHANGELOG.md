@@ -46,6 +46,11 @@ This update permits users to have more control over the onboarding flow
 
 Breaking changes:
 
-- `Tutorial` is now instantiated (`Tutorial()`), so multiple tutorials can be used independently. `showTutorial`, `skipAll`, `nextItem` and `previousItem` are now instance methods.
+- `Tutorial` is now instantiated (`Tutorial()`), so multiple tutorials can be used independently. `show`, `skipAll`, `nextItem` and `previousItem` are now instance methods.
+- `showTutorial` was renamed to `show`.
 - `skipAll()` no longer takes a `BuildContext`.
 - `skipAll()` now completes the tutorial, so `onTutorialComplete` is called.
+
+## [2.0.1] - Updated docs
+
+- Updated the README, CHANGELOG and code documentation to use the renamed `Tutorial.show()` method and the `tutorial.dart` file.

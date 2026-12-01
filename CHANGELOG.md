@@ -54,3 +54,7 @@ Breaking changes:
 ## [2.0.1] - Updated docs
 
 - Updated the README, CHANGELOG and code documentation to use the renamed `Tutorial.show()` method and the `tutorial.dart` file.
+
+## [2.0.2] - Fix double removal of overlay entries
+
+- Fixed the `An OverlayEntry should be removed only once` assertion thrown when finishing the last step or tapping quickly. The tutorial now tracks the visible entry and removes it only once.

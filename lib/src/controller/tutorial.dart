@@ -21,6 +21,7 @@ import 'package:flutter/material.dart';
 class Tutorial {
   final List<OverlayEntry> _entries = [];
   int _count = 0;
+  OverlayEntry? _visibleEntry;
   OverlayState? _overlayState;
   Completer<void>? _tutorialCompleter;
 
@@ -97,7 +98,7 @@ class Tutorial {
       );
     }
 
-    overlayState.insert(_entries[0]);
+    _showEntry(_entries[0]);
 
     // Wait until the tutorial is finished or skipped.
     await tutorialCompleter.future;
@@ -126,11 +127,11 @@ class Tutorial {
   void nextItem() {
     if (_entries.isEmpty) return;
 
-    if (_entries[_count].mounted) _entries[_count].remove();
+    _hideVisibleEntry();
     _count++;
 
     if (_count < _entries.length) {
-      _overlayState?.insert(_entries[_count]);
+      _showEntry(_entries[_count]);
     } else {
       final completer = _tutorialCompleter;
       _clearEntries();
@@ -147,15 +148,30 @@ class Tutorial {
   void previousItem() {
     if (_entries.isEmpty || _count <= 0) return;
 
-    if (_entries[_count].mounted) _entries[_count].remove();
+    _hideVisibleEntry();
     _count--;
-    _overlayState?.insert(_entries[_count]);
+    _showEntry(_entries[_count]);
+  }
+
+  /// Inserts [entry] into the overlay and remembers it as the visible one.
+  void _showEntry(OverlayEntry entry) {
+    _overlayState?.insert(entry);
+    _visibleEntry = entry;
+  }
+
+  /// Removes the entry currently in the overlay, if any.
+  ///
+  /// We track it ourselves instead of relying on `OverlayEntry.mounted`, which
+  /// stays true until the next frame after `remove()` and would let an entry be
+  /// removed twice (e.g. on a double tap or when completing the last step).
+  void _hideVisibleEntry() {
+    final entry = _visibleEntry;
+    _visibleEntry = null;
+    entry?.remove();
   }
 
   void _clearEntries() {
-    for (final entry in _entries) {
-      if (entry.mounted) entry.remove();
-    }
+    _hideVisibleEntry();
     _entries.clear();
     _count = 0;
     _overlayState = null;
